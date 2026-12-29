@@ -1,0 +1,1426 @@
+{
+  "dataset_audit": {
+    "raw_rows": 8469,
+    "raw_cols": 17,
+    "columns": [
+      "Ticket ID",
+      "Customer Name",
+      "Customer Email",
+      "Customer Age",
+      "Customer Gender",
+      "Product Purchased",
+      "Date of Purchase",
+      "Ticket Type",
+      "Ticket Subject",
+      "Ticket Description",
+      "Ticket Status",
+      "Resolution",
+      "Ticket Priority",
+      "Ticket Channel",
+      "First Response Time",
+      "Time to Resolution",
+      "Customer Satisfaction Rating"
+    ],
+    "missing_counts": {
+      "Ticket ID": 0,
+      "Customer Name": 0,
+      "Customer Email": 0,
+      "Customer Age": 0,
+      "Customer Gender": 0,
+      "Product Purchased": 0,
+      "Date of Purchase": 0,
+      "Ticket Type": 0,
+      "Ticket Subject": 0,
+      "Ticket Description": 0,
+      "Ticket Status": 0,
+      "Resolution": 5700,
+      "Ticket Priority": 0,
+      "Ticket Channel": 0,
+      "First Response Time": 2819,
+      "Time to Resolution": 5700,
+      "Customer Satisfaction Rating": 5700
+    },
+    "missing_by_status": {
+      "Closed": {
+        "total": 2769,
+        "First Response Time": 0,
+        "Time to Resolution": 0,
+        "Resolution": 0,
+        "Customer Satisfaction Rating": 0
+      },
+      "Open": {
+        "total": 2819,
+        "First Response Time": 2819,
+        "Time to Resolution": 2819,
+        "Resolution": 2819,
+        "Customer Satisfaction Rating": 2819
+      },
+      "Pending Customer Response": {
+        "total": 2881,
+        "First Response Time": 0,
+        "Time to Resolution": 2881,
+        "Resolution": 2881,
+        "Customer Satisfaction Rating": 2881
+      }
+    },
+    "full_row_duplicates": 0,
+    "subject_desc_duplicates": 144,
+    "description_only_duplicates": 392,
+    "cleaned_rows": 8325,
+    "rows_removed_dedup": 144,
+    "placeholder_rows": 8469,
+    "ticket_type_counts": {
+      "Refund request": 1752,
+      "Technical issue": 1747,
+      "Cancellation request": 1695,
+      "Product inquiry": 1641,
+      "Billing inquiry": 1634
+    },
+    "ticket_priority_counts": {
+      "Medium": 2192,
+      "Critical": 2129,
+      "High": 2085,
+      "Low": 2063
+    },
+    "priority_3_counts": {
+      "High": 4149,
+      "Medium": 2154,
+      "Low": 2022
+    },
+    "rule_priority_counts": {
+      "High": 5655,
+      "Medium": 2361,
+      "Low": 309
+    },
+    "business_category_counts": {
+      "Technical Issue": 5205,
+      "Billing & Refunds": 1080,
+      "Product & Delivery Inquiry": 1062,
+      "Account & Access": 501,
+      "Cancellation & Subscription": 477
+    },
+    "signal_tests": {
+      "Subject vs Ticket Type": {
+        "chi2": 39.57,
+        "p_value": 0.9807,
+        "dof": 60,
+        "cramers_v": 0.0342
+      },
+      "Subject vs Ticket Priority": {
+        "chi2": 40.86,
+        "p_value": 0.648,
+        "dof": 45,
+        "cramers_v": 0.0401
+      },
+      "Ticket Type vs Priority": {
+        "chi2": 10.63,
+        "p_value": 0.5613,
+        "dof": 12,
+        "cramers_v": 0.0205
+      },
+      "Channel vs Priority": {
+        "chi2": 15.48,
+        "p_value": 0.0785,
+        "dof": 9,
+        "cramers_v": 0.0247
+      },
+      "Status vs Priority": {
+        "chi2": 8.15,
+        "p_value": 0.227,
+        "dof": 6,
+        "cramers_v": 0.0219
+      }
+    }
+  },
+  "raw_ticket_type_tfidf": {
+    "classes": [
+      "Billing inquiry",
+      "Cancellation request",
+      "Product inquiry",
+      "Refund request",
+      "Technical issue"
+    ],
+    "vectorizer": "tfidf",
+    "train_size": 6660,
+    "test_size": 1665,
+    "majority_baseline": 0.2068,
+    "best_model": "Logistic Regression",
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.2012,
+        "precision_weighted": 0.2014,
+        "recall_weighted": 0.2012,
+        "f1_weighted": 0.2012,
+        "f1_macro": 0.2012,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            65,
+            60,
+            60,
+            67,
+            71
+          ],
+          [
+            53,
+            68,
+            58,
+            82,
+            71
+          ],
+          [
+            65,
+            64,
+            62,
+            68,
+            64
+          ],
+          [
+            68,
+            63,
+            63,
+            75,
+            75
+          ],
+          [
+            71,
+            61,
+            64,
+            82,
+            65
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.2019,
+            "recall": 0.2012,
+            "f1": 0.2016,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.2152,
+            "recall": 0.2048,
+            "f1": 0.2099,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.202,
+            "recall": 0.192,
+            "f1": 0.1968,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.2005,
+            "recall": 0.218,
+            "f1": 0.2089,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.1879,
+            "recall": 0.1895,
+            "f1": 0.1887,
+            "support": 343
+          }
+        ]
+      },
+      "Linear SVM": {
+        "accuracy": 0.221,
+        "precision_weighted": 0.2086,
+        "recall_weighted": 0.221,
+        "f1_weighted": 0.1472,
+        "f1_macro": 0.1434,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            0,
+            12,
+            1,
+            177,
+            133
+          ],
+          [
+            0,
+            21,
+            1,
+            169,
+            141
+          ],
+          [
+            0,
+            19,
+            1,
+            167,
+            136
+          ],
+          [
+            0,
+            11,
+            0,
+            189,
+            144
+          ],
+          [
+            0,
+            15,
+            0,
+            171,
+            157
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.2692,
+            "recall": 0.0633,
+            "f1": 0.1024,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.3333,
+            "recall": 0.0031,
+            "f1": 0.0061,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.2165,
+            "recall": 0.5494,
+            "f1": 0.3106,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.2208,
+            "recall": 0.4577,
+            "f1": 0.2979,
+            "support": 343
+          }
+        ]
+      },
+      "Multinomial Naive Bayes": {
+        "accuracy": 0.1928,
+        "precision_weighted": 0.1937,
+        "recall_weighted": 0.1928,
+        "f1_weighted": 0.1923,
+        "f1_macro": 0.1921,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            58,
+            58,
+            61,
+            70,
+            76
+          ],
+          [
+            47,
+            58,
+            52,
+            82,
+            93
+          ],
+          [
+            65,
+            55,
+            56,
+            70,
+            77
+          ],
+          [
+            58,
+            52,
+            71,
+            70,
+            93
+          ],
+          [
+            55,
+            58,
+            67,
+            84,
+            79
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.2049,
+            "recall": 0.1796,
+            "f1": 0.1914,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.2064,
+            "recall": 0.1747,
+            "f1": 0.1892,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.1824,
+            "recall": 0.1734,
+            "f1": 0.1778,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.1862,
+            "recall": 0.2035,
+            "f1": 0.1944,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.189,
+            "recall": 0.2303,
+            "f1": 0.2076,
+            "support": 343
+          }
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.2048,
+        "precision_weighted": 0.1998,
+        "recall_weighted": 0.2048,
+        "f1_weighted": 0.1948,
+        "f1_macro": 0.1935,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            45,
+            51,
+            38,
+            108,
+            81
+          ],
+          [
+            52,
+            46,
+            41,
+            106,
+            87
+          ],
+          [
+            38,
+            41,
+            37,
+            115,
+            92
+          ],
+          [
+            40,
+            51,
+            49,
+            126,
+            78
+          ],
+          [
+            48,
+            49,
+            45,
+            114,
+            87
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.2018,
+            "recall": 0.1393,
+            "f1": 0.1648,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.1933,
+            "recall": 0.1386,
+            "f1": 0.1614,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.1762,
+            "recall": 0.1146,
+            "f1": 0.1388,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.2214,
+            "recall": 0.3663,
+            "f1": 0.276,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.2047,
+            "recall": 0.2536,
+            "f1": 0.2266,
+            "support": 343
+          }
+        ]
+      }
+    },
+    "sample_predictions": [
+      {
+        "text": "Hardware issue . I'm having an issue with the {product_purchased}. Please assist.\n\n[02:47:12]WHISPER: [buzzfeed] [BIS] The PLEX.COM is a good start. I've noticed a peculiar error message popping up on my {product_purchas",
+        "actual": "Cancellation request",
+        "predicted": "Refund request",
+        "confidence": 0.352,
+        "correct": false
+      },
+      {
+        "text": "Product setup . I'm facing issues logging into my {product_purchased} account. It says my account is locked. What should I do to unlock it? I have two options, all I need to do is open my Google account, open another acc",
+        "actual": "Billing inquiry",
+        "predicted": "Refund request",
+        "confidence": 0.252,
+        "correct": false
+      },
+      {
+        "text": "Refund request . The {product_purchased} is unable to establish a stable internet connection. It keeps disconnecting intermittently. How can I troubleshoot this network problem?\n\nNetwork connectivity issues with Cisco IP",
+        "actual": "Billing inquiry",
+        "predicted": "Technical issue",
+        "confidence": 0.256,
+        "correct": false
+      },
+      {
+        "text": "Display issue . My {product_purchased} crashed, and I lost all the data stored on it. Is there any way to recover the lost data? Yes\n\n1a15fa5f8bf0f3d2df3e3 I'm concerned about the security of my {product_purchased} and w",
+        "actual": "Product inquiry",
+        "predicted": "Cancellation request",
+        "confidence": 0.246,
+        "correct": false
+      },
+      {
+        "text": "Battery life . I'm having an issue with the {product_purchased}. Please assist.\n\nNote This issue is being reported to the product team. Please report it to their support team.\n\n1.3: Support\n\n- Fixed support I've noticed ",
+        "actual": "Cancellation request",
+        "predicted": "Billing inquiry",
+        "confidence": 0.292,
+        "correct": false
+      },
+      {
+        "text": "Payment issue . I'm having an issue with the {product_purchased}. Please assist.\n\n0 - 0 - 1 0 - 1\n\nThis is my first time I've bought this in the US and it's only been out for a few I've noticed a sudden decrease in batte",
+        "actual": "Technical issue",
+        "predicted": "Refund request",
+        "confidence": 0.32,
+        "correct": false
+      },
+      {
+        "text": "Product compatibility . I'm having an issue with the {product_purchased}. Please assist. #include <iostream> #include <vector> #include <vector> #include <emit> struct product_p { int i; } I'm concerned about the securit",
+        "actual": "Product inquiry",
+        "predicted": "Billing inquiry",
+        "confidence": 0.29,
+        "correct": false
+      },
+      {
+        "text": "Data loss . I'm having an issue with the {product_purchased}. Please assist.\n\nYou also need to add the {product_id}, an IETF public key to your Web server, to the <user> section of your data I've noticed a sudden decreas",
+        "actual": "Cancellation request",
+        "predicted": "Technical issue",
+        "confidence": 0.301,
+        "correct": false
+      },
+      {
+        "text": "Product recommendation . I'm having an issue with the {product_purchased}. Please assist.\n\nIf this item isn't in stock, please add it to our shopping cart. I need assistance as soon as possible because it's affecting my ",
+        "actual": "Billing inquiry",
+        "predicted": "Technical issue",
+        "confidence": 0.25,
+        "correct": false
+      },
+      {
+        "text": "Software bug . I'm having an issue with the {product_purchased}. Please assist. I'm not the customer. I'm just asking for the service to continue and fix when I do and have had so many similar problems so far.\n\nI I rely ",
+        "actual": "Technical issue",
+        "predicted": "Billing inquiry",
+        "confidence": 0.298,
+        "correct": false
+      },
+      {
+        "text": "Hardware issue . I'm having an issue with the {product_purchased}. Please assist.\n\nYou must choose a product from the Product List or on our Customer Support team.\n\nI need to check about product that I can order with. I'",
+        "actual": "Refund request",
+        "predicted": "Refund request",
+        "confidence": 0.301,
+        "correct": true
+      },
+      {
+        "text": "Product setup . I'm encountering a software bug in the {product_purchased}. Whenever I try to perform a specific action, the application crashes. Are there any updates or fixes available?\n\nIn this case, the application i",
+        "actual": "Product inquiry",
+        "predicted": "Product inquiry",
+        "confidence": 0.268,
+        "correct": true
+      },
+      {
+        "text": "Display issue . I'm having an issue with the {product_purchased}. Please assist. Please fill out the form and we can see that the product is for sale by the date the order was placed.\n\nIf a gift is not provided, then I'v",
+        "actual": "Cancellation request",
+        "predicted": "Refund request",
+        "confidence": 0.32,
+        "correct": false
+      },
+      {
+        "text": "Software bug . The {product_purchased} is unable to establish a stable internet connection. It keeps disconnecting intermittently. How can I troubleshoot this network problem?\n\nOpen this console, and press and hold B. Cl",
+        "actual": "Technical issue",
+        "predicted": "Billing inquiry",
+        "confidence": 0.299,
+        "correct": false
+      },
+      {
+        "text": "Network problem . I'm having an issue with the {product_purchased}. Please assist.\n\nWhen I get a new one I'm going to give it to the one that was bought by me on Etsy\n\nCan I ask for refund by e I'm worried that the issue",
+        "actual": "Product inquiry",
+        "predicted": "Refund request",
+        "confidence": 0.305,
+        "correct": false
+      }
+    ]
+  },
+  "raw_ticket_type_bow": {
+    "classes": [
+      "Billing inquiry",
+      "Cancellation request",
+      "Product inquiry",
+      "Refund request",
+      "Technical issue"
+    ],
+    "vectorizer": "bow",
+    "train_size": 6660,
+    "test_size": 1665,
+    "majority_baseline": 0.2068,
+    "best_model": "Logistic Regression",
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.2132,
+        "precision_weighted": 0.2135,
+        "recall_weighted": 0.2132,
+        "f1_weighted": 0.2133,
+        "f1_macro": 0.2133,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            70,
+            64,
+            64,
+            62,
+            63
+          ],
+          [
+            69,
+            74,
+            52,
+            60,
+            77
+          ],
+          [
+            68,
+            64,
+            69,
+            67,
+            55
+          ],
+          [
+            75,
+            62,
+            67,
+            69,
+            71
+          ],
+          [
+            64,
+            55,
+            80,
+            71,
+            73
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.2023,
+            "recall": 0.2167,
+            "f1": 0.2093,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.232,
+            "recall": 0.2229,
+            "f1": 0.2273,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.2078,
+            "recall": 0.2136,
+            "f1": 0.2107,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.2097,
+            "recall": 0.2006,
+            "f1": 0.2051,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.2153,
+            "recall": 0.2128,
+            "f1": 0.2141,
+            "support": 343
+          }
+        ]
+      },
+      "Linear SVM": {
+        "accuracy": 0.2054,
+        "precision_weighted": 0.2661,
+        "recall_weighted": 0.2054,
+        "f1_weighted": 0.1259,
+        "f1_macro": 0.1224,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            0,
+            3,
+            1,
+            165,
+            154
+          ],
+          [
+            0,
+            2,
+            0,
+            169,
+            161
+          ],
+          [
+            0,
+            2,
+            4,
+            168,
+            149
+          ],
+          [
+            1,
+            4,
+            0,
+            177,
+            162
+          ],
+          [
+            0,
+            4,
+            0,
+            180,
+            159
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.1333,
+            "recall": 0.006,
+            "f1": 0.0115,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.8,
+            "recall": 0.0124,
+            "f1": 0.0244,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.2061,
+            "recall": 0.5145,
+            "f1": 0.2943,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.2025,
+            "recall": 0.4636,
+            "f1": 0.2819,
+            "support": 343
+          }
+        ]
+      },
+      "Multinomial Naive Bayes": {
+        "accuracy": 0.1988,
+        "precision_weighted": 0.1993,
+        "recall_weighted": 0.1988,
+        "f1_weighted": 0.1986,
+        "f1_macro": 0.1988,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            71,
+            50,
+            76,
+            60,
+            66
+          ],
+          [
+            63,
+            60,
+            60,
+            69,
+            80
+          ],
+          [
+            69,
+            58,
+            67,
+            61,
+            68
+          ],
+          [
+            69,
+            48,
+            82,
+            61,
+            84
+          ],
+          [
+            66,
+            62,
+            67,
+            76,
+            72
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.2101,
+            "recall": 0.2198,
+            "f1": 0.2148,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.2158,
+            "recall": 0.1807,
+            "f1": 0.1967,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.1903,
+            "recall": 0.2074,
+            "f1": 0.1985,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.1865,
+            "recall": 0.1773,
+            "f1": 0.1818,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.1946,
+            "recall": 0.2099,
+            "f1": 0.202,
+            "support": 343
+          }
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.1844,
+        "precision_weighted": 0.1838,
+        "recall_weighted": 0.1844,
+        "f1_weighted": 0.1753,
+        "f1_macro": 0.1744,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            41,
+            40,
+            43,
+            121,
+            78
+          ],
+          [
+            40,
+            37,
+            33,
+            119,
+            103
+          ],
+          [
+            35,
+            51,
+            36,
+            108,
+            93
+          ],
+          [
+            40,
+            38,
+            50,
+            111,
+            105
+          ],
+          [
+            41,
+            50,
+            49,
+            121,
+            82
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Billing inquiry",
+            "precision": 0.2081,
+            "recall": 0.1269,
+            "f1": 0.1577,
+            "support": 323
+          },
+          {
+            "class": "Cancellation request",
+            "precision": 0.1713,
+            "recall": 0.1114,
+            "f1": 0.135,
+            "support": 332
+          },
+          {
+            "class": "Product inquiry",
+            "precision": 0.1706,
+            "recall": 0.1115,
+            "f1": 0.1348,
+            "support": 323
+          },
+          {
+            "class": "Refund request",
+            "precision": 0.1914,
+            "recall": 0.3227,
+            "f1": 0.2403,
+            "support": 344
+          },
+          {
+            "class": "Technical issue",
+            "precision": 0.1779,
+            "recall": 0.2391,
+            "f1": 0.204,
+            "support": 343
+          }
+        ]
+      }
+    },
+    "sample_predictions": []
+  },
+  "raw_priority_4_tfidf": {
+    "classes": [
+      "Critical",
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "vectorizer": "tfidf",
+    "train_size": 6660,
+    "test_size": 1665,
+    "majority_baseline": 0.2587,
+    "best_model": "Logistic Regression",
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.2637,
+        "precision_weighted": 0.2629,
+        "recall_weighted": 0.2637,
+        "f1_weighted": 0.263,
+        "f1_macro": 0.2626,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            104,
+            104,
+            99,
+            111
+          ],
+          [
+            88,
+            118,
+            93,
+            112
+          ],
+          [
+            110,
+            98,
+            87,
+            110
+          ],
+          [
+            124,
+            88,
+            89,
+            130
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Critical",
+            "precision": 0.2441,
+            "recall": 0.2488,
+            "f1": 0.2464,
+            "support": 418
+          },
+          {
+            "class": "High",
+            "precision": 0.2892,
+            "recall": 0.2871,
+            "f1": 0.2882,
+            "support": 411
+          },
+          {
+            "class": "Low",
+            "precision": 0.2364,
+            "recall": 0.2148,
+            "f1": 0.2251,
+            "support": 405
+          },
+          {
+            "class": "Medium",
+            "precision": 0.2808,
+            "recall": 0.3016,
+            "f1": 0.2908,
+            "support": 431
+          }
+        ]
+      },
+      "Linear SVM": {
+        "accuracy": 0.2703,
+        "precision_weighted": 0.3118,
+        "recall_weighted": 0.2703,
+        "f1_weighted": 0.2109,
+        "f1_macro": 0.2079,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            101,
+            44,
+            0,
+            273
+          ],
+          [
+            103,
+            46,
+            3,
+            259
+          ],
+          [
+            82,
+            41,
+            7,
+            275
+          ],
+          [
+            97,
+            32,
+            6,
+            296
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Critical",
+            "precision": 0.2637,
+            "recall": 0.2416,
+            "f1": 0.2522,
+            "support": 418
+          },
+          {
+            "class": "High",
+            "precision": 0.2822,
+            "recall": 0.1119,
+            "f1": 0.1603,
+            "support": 411
+          },
+          {
+            "class": "Low",
+            "precision": 0.4375,
+            "recall": 0.0173,
+            "f1": 0.0333,
+            "support": 405
+          },
+          {
+            "class": "Medium",
+            "precision": 0.2684,
+            "recall": 0.6868,
+            "f1": 0.3859,
+            "support": 431
+          }
+        ]
+      },
+      "Multinomial Naive Bayes": {
+        "accuracy": 0.2571,
+        "precision_weighted": 0.2563,
+        "recall_weighted": 0.2571,
+        "f1_weighted": 0.2557,
+        "f1_macro": 0.2552,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            104,
+            88,
+            109,
+            117
+          ],
+          [
+            99,
+            92,
+            91,
+            129
+          ],
+          [
+            112,
+            85,
+            92,
+            116
+          ],
+          [
+            123,
+            90,
+            78,
+            140
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Critical",
+            "precision": 0.2374,
+            "recall": 0.2488,
+            "f1": 0.243,
+            "support": 418
+          },
+          {
+            "class": "High",
+            "precision": 0.2592,
+            "recall": 0.2238,
+            "f1": 0.2402,
+            "support": 411
+          },
+          {
+            "class": "Low",
+            "precision": 0.2486,
+            "recall": 0.2272,
+            "f1": 0.2374,
+            "support": 405
+          },
+          {
+            "class": "Medium",
+            "precision": 0.2789,
+            "recall": 0.3248,
+            "f1": 0.3001,
+            "support": 431
+          }
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.2577,
+        "precision_weighted": 0.2544,
+        "recall_weighted": 0.2577,
+        "f1_weighted": 0.2506,
+        "f1_macro": 0.2495,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            104,
+            95,
+            71,
+            148
+          ],
+          [
+            112,
+            95,
+            57,
+            147
+          ],
+          [
+            102,
+            80,
+            61,
+            162
+          ],
+          [
+            99,
+            93,
+            70,
+            169
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "Critical",
+            "precision": 0.2494,
+            "recall": 0.2488,
+            "f1": 0.2491,
+            "support": 418
+          },
+          {
+            "class": "High",
+            "precision": 0.2617,
+            "recall": 0.2311,
+            "f1": 0.2455,
+            "support": 411
+          },
+          {
+            "class": "Low",
+            "precision": 0.2355,
+            "recall": 0.1506,
+            "f1": 0.1837,
+            "support": 405
+          },
+          {
+            "class": "Medium",
+            "precision": 0.27,
+            "recall": 0.3921,
+            "f1": 0.3198,
+            "support": 431
+          }
+        ]
+      }
+    },
+    "sample_predictions": []
+  },
+  "raw_priority_3_tfidf": {
+    "classes": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "vectorizer": "tfidf",
+    "train_size": 6660,
+    "test_size": 1665,
+    "majority_baseline": 0.4983,
+    "best_model": "Logistic Regression",
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 0.4468,
+        "precision_weighted": 0.3585,
+        "recall_weighted": 0.4468,
+        "f1_weighted": 0.3605,
+        "f1_macro": 0.277,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            684,
+            85,
+            61
+          ],
+          [
+            345,
+            26,
+            33
+          ],
+          [
+            372,
+            25,
+            34
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "High",
+            "precision": 0.4882,
+            "recall": 0.8241,
+            "f1": 0.6132,
+            "support": 830
+          },
+          {
+            "class": "Low",
+            "precision": 0.1912,
+            "recall": 0.0644,
+            "f1": 0.0963,
+            "support": 404
+          },
+          {
+            "class": "Medium",
+            "precision": 0.2656,
+            "recall": 0.0789,
+            "f1": 0.1216,
+            "support": 431
+          }
+        ]
+      },
+      "Linear SVM": {
+        "accuracy": 0.4985,
+        "precision_weighted": 0.2485,
+        "recall_weighted": 0.4985,
+        "f1_weighted": 0.3317,
+        "f1_macro": 0.2218,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            830,
+            0,
+            0
+          ],
+          [
+            404,
+            0,
+            0
+          ],
+          [
+            431,
+            0,
+            0
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "High",
+            "precision": 0.4985,
+            "recall": 1.0,
+            "f1": 0.6653,
+            "support": 830
+          },
+          {
+            "class": "Low",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 404
+          },
+          {
+            "class": "Medium",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 431
+          }
+        ]
+      },
+      "Multinomial Naive Bayes": {
+        "accuracy": 0.4763,
+        "precision_weighted": 0.3826,
+        "recall_weighted": 0.4763,
+        "f1_weighted": 0.354,
+        "f1_macro": 0.2595,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            760,
+            40,
+            30
+          ],
+          [
+            380,
+            15,
+            9
+          ],
+          [
+            402,
+            11,
+            18
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "High",
+            "precision": 0.4929,
+            "recall": 0.9157,
+            "f1": 0.6408,
+            "support": 830
+          },
+          {
+            "class": "Low",
+            "precision": 0.2273,
+            "recall": 0.0371,
+            "f1": 0.0638,
+            "support": 404
+          },
+          {
+            "class": "Medium",
+            "precision": 0.3158,
+            "recall": 0.0418,
+            "f1": 0.0738,
+            "support": 431
+          }
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.4961,
+        "precision_weighted": 0.4154,
+        "recall_weighted": 0.4961,
+        "f1_weighted": 0.337,
+        "f1_macro": 0.2298,
+        "cv_f1_mean": null,
+        "cv_f1_std": null,
+        "confusion_matrix": [
+          [
+            820,
+            2,
+            8
+          ],
+          [
+            401,
+            1,
+            2
+          ],
+          [
+            426,
+            0,
+            5
+          ]
+        ],
+        "class_metrics": [
+          {
+            "class": "High",
+            "precision": 0.4979,
+            "recall": 0.988,
+            "f1": 0.6621,
+            "support": 830
+          },
+          {
+            "class": "Low",
+            "precision": 0.3333,
+            "recall": 0.0025,
+            "f1": 0.0049,
+            "support": 404
+          },
+          {
+            "class": "Medium",
+            "precision": 0.3333,
+            "recall": 0.0116,
+            "f1": 0.0224,
+            "support": 431
+          }
+        ]
+      }
+    },
+    "sample_predictions": []
+  }
+}

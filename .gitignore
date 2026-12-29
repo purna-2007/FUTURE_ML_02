@@ -1,0 +1,12 @@
+@'
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.github/modernize/.runtime/agent-hooks/
+'@ | Set-Content -Encoding ascii .gitignore
