@@ -33,7 +33,7 @@ Support teams receive hundreds to thousands of tickets daily across email, chat,
 
 ---
 
-## 🔍 Crucial Data Science Finding (Honest Signal Audit)
+##  Crucial Data Science Finding (Honest Signal Audit)
 
 On the uploaded Kaggle dataset (`suraj520/customer-support-ticket-dataset`, 8,469 tickets), **Chi-square & Cramér's V independence tests** reveal that the raw synthetic labels were generated independently of the ticket text:
 
@@ -48,7 +48,7 @@ Instead of hiding this or fabricating fake metrics, this project cleanly provide
 
 ---
 
-## ⚖️ How Priority Is Decided (`High / Medium / Low`)
+##  How Priority Is Decided (`High / Medium / Low`)
 
 Every ticket receives an auditable **0–100 Urgency Score**:
 
@@ -73,7 +73,7 @@ Every ticket receives an auditable **0–100 Urgency Score**:
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```text
 support-ticket-classifier/
@@ -99,7 +99,7 @@ support-ticket-classifier/
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ```bash
 # 1. Install dependencies
@@ -117,6 +117,6 @@ streamlit run app.py
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 `Python 3.11+` · `NLTK` · `Scikit-learn` · `Pandas` · `NumPy` · `SciPy` · `Matplotlib` · `Seaborn` · `Streamlit` · `Jupyter Notebook`
